@@ -20,9 +20,7 @@ venv/
 # Data and Models
 data/
 
-results/
-*.joblib
-*.pkl
+
 
 # Logs
 *.log

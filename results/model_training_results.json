@@ -1,0 +1,41 @@
+{
+    "K-Nearest Neighbors": {
+        "best_params": {
+            "metric": "euclidean",
+            "n_neighbors": 8,
+            "weights": "uniform"
+        },
+        "best_cross_validation_score": 0.9714285714285715
+    },
+    "Logistic Regression": {
+        "best_params": {
+            "C": 1,
+            "solver": "liblinear"
+        },
+        "best_cross_validation_score": 0.9802197802197803
+    },
+    "Random Forest": {
+        "best_params": {
+            "max_depth": null,
+            "min_samples_split": 2,
+            "n_estimators": 200
+        },
+        "best_cross_validation_score": 0.9604395604395606
+    },
+    "Support Vector Machine": {
+        "best_params": {
+            "C": 0.1,
+            "gamma": "scale",
+            "kernel": "linear"
+        },
+        "best_cross_validation_score": 0.9802197802197803
+    },
+    "XGBoost": {
+        "best_params": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "n_estimators": 200
+        },
+        "best_cross_validation_score": 0.9714285714285715
+    }
+}
