@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python/
+env/
+venv/
+*.env
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+.mypy_cache/
+.vscode/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Data and Models
+data/
+models/
+results/
+*.json
+*.png
+*.joblib
+*.pkl
+
+# Logs
+*.log
+!*.gitkeep # Keep empty directories if needed
+
+# Operating System Files
+.DS_Store
+Thumbs.db
