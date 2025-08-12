@@ -19,10 +19,8 @@ venv/
 
 # Data and Models
 data/
-models/
+
 results/
-*.json
-*.png
 *.joblib
 *.pkl
 
