@@ -62,22 +62,20 @@ The dataset consists of 569 instances with 30 features, providing a solid founda
 
 ## Project Structure
 
-The repository is organized to ensure clarity and modularity:
-
-breast-cancer-classification/
-    ├── data/                    # (Empty, for future raw data if applicable)
-    ├── models/                  # Stores trained machine learning models (.joblib files)
-    ├── results/                 # Stores JSON files of EDA, preprocessing, and evaluation results
-    │   └── plots/               # Stores all generated plots (PNG images)
+    breast-cancer-classification/
+    ├── data/                    # (Empty, for future raw data )
+    ├── models/        # Stores trained machine learning models 
+    ├── results/       # Stores JSON files of different results
+    │   └── plots/         # Stores all generated plots (PNG images)
     ├── scripts/
-    │   ├── data_loader.py       # Handles dataset loading
-    │   ├── preprocessing.py     # Contains functions for data preprocessing (e.g., scaling)
-    │   ├── model_trainer.py     # Manages model training and hyperparameter tuning
-    │   ├── evaluator.py         # Performs model evaluation and metric calculation
-    │   └── visualizer.py        # Contains all plotting functions for EDA and model results
-    ├── main.py                  # The main script to run the entire ML pipeline
-    ├── environment.yml          # Conda environment file for dependency management
-    ├── requirements.txt         # Pip requirements file for dependency management
+    │   ├── data_loader.py       # Handles loading the dataset
+    │   ├── preprocessing.py     
+    │   ├── model_trainer.py     # Manages training and tuning
+    │   ├── evaluator.py         
+    │   └── visualizer.py        # Generates and saves various plots
+    ├── main.py                  # runs the entire ML pipeline
+    ├── environment.yml       # Conda environment definition file
+    ├── requirements.txt         # Pip requirements file 
     └── README.md                # This project README file
 
 * * *
@@ -99,9 +97,9 @@ Open your terminal or command prompt and clone the repository:
 
 Bash
 
-    git clone https://github.com/your-username/breast-cancer-classification.git
+    git clone https://github.com/Ashish-Ghoshal/breast-cancer-classification.git
 
-_(Replace `your-username` with your GitHub username if you've forked it)_
+
 
 ### Step 2: Navigate to the Project Directory
 

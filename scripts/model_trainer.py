@@ -1,6 +1,6 @@
 import json
-import joblib # Import joblib for model persistence
-import os     # Import os for path manipulation
+import joblib 
+import os     
 
 from sklearn.model_selection import GridSearchCV
 from sklearn.neighbors import KNeighborsClassifier
@@ -11,30 +11,20 @@ from xgboost import XGBClassifier
 
 def train_and_tune_models(X_train, y_train, models_path: str) -> tuple:
     """
-    Trains and hyperparameter tunes multiple classification models using GridSearchCV,
-    and saves the best trained model for each.
-    Hyperparameter grids have been reverted to their previous ranges.
+    Trains and tunes multiple classifiers with GridSearchCV, saving the best model for each.
 
     Args:
-        X_train (pd.DataFrame): Scaled training features.
-        y_train (pd.Series): Training target variable.
-        models_path (str): The directory path where trained models will be saved.
+        X_train: Scaled training features.
+        y_train: Training labels.
+        models_path: Directory to save trained models.
 
     Returns:
-        tuple: A tuple containing:
-            - trained_models (dict): Dictionary of trained model objects,
-              where keys are model names and values are the best estimators.
-            - best_params_results (dict): Dictionary of best parameters and
-              cross-validation scores for each model.
+        (dict, dict): Trained models and their best parameters with CV scores.
     """
     trained_models = {}
     best_params_results = {}
 
-    # Define models and their parameter grids for GridSearchCV.
-    # GridSearchCV systematically works through multiple combinations of parameter
-    # values, cross-validating each combination to determine which model parameters
-    # perform best on the training data.
-    # Hyperparameter grids reverted to previous successful ranges.
+    # Define models and parameter grids for GridSearchCV tuning.
     model_configs = {
         "K-Nearest Neighbors": {
             "model": KNeighborsClassifier(),
@@ -45,34 +35,34 @@ def train_and_tune_models(X_train, y_train, models_path: str) -> tuple:
             }
         },
         "Logistic Regression": {
-            "model": LogisticRegression(max_iter=200, solver='liblinear', random_state=42), # Reverted max_iter and C range
+            "model": LogisticRegression(max_iter=200, solver='liblinear', random_state=42), 
             "params": {
-                "C": [0.01, 0.1, 1, 10, 100], # Reverted C range
+                "C": [0.01, 0.1, 1, 10, 100], 
                 "solver": ["liblinear"]
             }
         },
         "Random Forest": {
             "model": RandomForestClassifier(random_state=42),
             "params": {
-                "n_estimators": [50, 100, 200], # Reverted n_estimators
-                "max_depth": [None, 10, 20], # Reverted max_depth
+                "n_estimators": [50, 100, 200], 
+                "max_depth": [None, 10, 20], 
                 "min_samples_split": [2, 5]
             }
         },
         "Support Vector Machine": {
             "model": SVC(probability=True, random_state=42), # probability=True is needed for ROC AUC calculation
             "params": {
-                "C": [0.1, 1, 10], # Reverted C range
+                "C": [0.1, 1, 10], 
                 "kernel": ["linear", "rbf"],
-                "gamma": ["scale", "auto"] # Reverted gamma range
+                "gamma": ["scale", "auto"] 
             }
         },
         "XGBoost": {
-            "model": XGBClassifier(use_label_encoder=False, eval_metric='mlogloss', random_state=42), # eval_metric set back to 'mlogloss' and reverted ranges
+            "model": XGBClassifier(use_label_encoder=False, eval_metric='mlogloss', random_state=42), 
             "params": {
-                "n_estimators": [50, 100, 200], # Reverted n_estimators
-                "learning_rate": [0.01, 0.1, 0.2], # Reverted learning_rate
-                "max_depth": [3, 5, 7] # Reverted max_depth
+                "n_estimators": [50, 100, 200], 
+                "learning_rate": [0.01, 0.1, 0.2], 
+                "max_depth": [3, 5, 7] 
             }
         }
     }
@@ -123,6 +113,4 @@ if __name__ == '__main__':
         print(f"  Best Params: {best_params_example[model_name]['best_params']}")
         print(f"  Best CV Score: {best_params_example[model_name]['best_cross_validation_score']:.4f}")
 
-    # Clean up dummy models directory
-    # import shutil
-    # shutil.rmtree(temp_models_dir)
+  

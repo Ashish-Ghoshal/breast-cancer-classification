@@ -40,14 +40,14 @@ def scale_features(X_train: pd.DataFrame, X_test: pd.DataFrame) -> tuple:
 
     return X_train_scaled, X_test_scaled, scaler_params
 
-# Removed: apply_smote_if_imbalanced function
+
 
 
 if __name__ == '__main__':
-    # Example usage with dummy data
+    
     from sklearn.model_selection import train_test_split
     from scripts.data_loader import load_breast_cancer_dataset
-    import numpy as np # Added for simulated data
+    import numpy as np 
 
     X, y, _ = load_breast_cancer_dataset()
     X_train, X_test, _, _ = train_test_split(X, y, test_size=0.2, random_state=42)

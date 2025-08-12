@@ -2,10 +2,10 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import numpy as np
 import os
-import pandas as pd # Added pandas import for type hinting in functions
+import pandas as pd 
 from sklearn.decomposition import PCA # For decision boundary visualization
-from sklearn.metrics import roc_curve, auc # Import auc for ROC curve
-from sklearn.neighbors import KNeighborsClassifier # <--- ADDED THIS IMPORT
+from sklearn.metrics import roc_curve, auc 
+from sklearn.neighbors import KNeighborsClassifier 
 
 def plot_confusion_matrix(cm: np.ndarray, class_names: list, title: str, save_path: str):
     """
@@ -119,23 +119,18 @@ def plot_pair_plot(df_with_target: pd.DataFrame, features_to_plot: list, plots_p
 
 def plot_knn_decision_boundary_pca(knn_model, X_train_pca: np.ndarray, X_test_pca: np.ndarray, y_train: pd.Series, y_test: pd.Series, plots_path: str, target_names: list):
     """
-    Visualizes the decision boundary of the KNN model using PCA for dimensionality reduction.
-
-    This function expects PCA-transformed training and testing data. It
-    trains a temporary KNN model on the 2D PCA transformed training data,
-    and then plots the decision boundary along with the test data points.
+    Plots the KNN decision boundary using 2D PCA-transformed data.
 
     Args:
-        knn_model: The trained K-Nearest Neighbors classifier model (used for params).
-        X_train_pca (np.ndarray): 2D PCA-transformed training features.
-        X_test_pca (np.ndarray): 2D PCA-transformed testing features.
-        y_train (pd.Series): Training target variable.
-        y_test (pd.Series): Testing target variable.
-        plots_path (str): Path to the directory where the plot should be saved.
-        target_names (list): List of class names for labeling (e.g., ['malignant', 'benign']).
+        knn_model: Trained KNN classifier (for params).
+        X_train_pca (np.ndarray): 2D PCA training data.
+        X_test_pca (np.ndarray): 2D PCA test data.
+        y_train (pd.Series): Training labels.
+        y_test (pd.Series): Test labels.
+        plots_path (str): Directory to save the plot.
+        target_names (list): Class names for legend.
     """
-    # Re-train a temporary KNN model on the 2D PCA transformed training data.
-    # We use the same best parameters as the original KNN model.
+    # Fit a temporary KNN on 2D PCA training data with same params.
     temp_knn_model_2d = KNeighborsClassifier(n_neighbors=knn_model.n_neighbors,
                                              weights=knn_model.weights,
                                              metric=knn_model.metric)
